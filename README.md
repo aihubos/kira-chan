@@ -77,6 +77,21 @@ hermes skills update kira-chan
 
 기존 날짜·이미지와 고정 홈을 보존하고 새 발행본을 추가합니다. 과거 발행 예시: [2026-09-20 AI](https://aihubos.github.io/kira-chan/2026-09-20/) · [2026-09-20 경제](https://aihubos.github.io/kira-chan/2026-09-20/economy/).
 
+## 공개 예시 주소
+
+지금 공개 뷰어는 이 저장소 `main`을 GitHub Pages가 그대로 서비스합니다. 새 주소는 `https://aibuilderslab.kr/kirachan/` 이고, VPS가 같은 `main`을 읽어 올립니다. 날짜 주소는 `/kirachan/YYYY-MM-DD/`와 `/kirachan/YYYY-MM-DD/economy/`입니다.
+
+`https://aibuilderslab.kr/kirachan/`에서 홈·과거 날짜·경제판·PNG가 열리는 것을 확인하기 전에는 아래 적용을 하지 않습니다. 이 안내가 `main`에 있어도 Pages 소스가 `main`이면 옛 주소는 바뀌지 않습니다.
+
+적용 순서:
+
+1. `main`에 빈 파일 `enable-pages-redirect`를 커밋합니다. GitHub Actions가 `gh-pages` 브랜치를 만듭니다. HTML은 canonical, meta refresh, `location.replace`로 `/kira-chan/...`를 `/kirachan/...`에 넘기고, `assets/` PNG와 그 외 HTML이 아닌 파일은 그대로 복사합니다.
+2. Actions의 "Publish GitHub Pages redirect"가 끝날 때까지 기다립니다. 같은 워크플로를 수동 실행하면 파일 없이 한 번만 게시할 수 있지만, 다음 날 발행분이 옛 주소에 반영되려면 파일이 `main`에 있어야 합니다.
+3. 저장소 Settings → Pages → Build and deployment → Branch를 `main` / root에서 `gh-pages` / root로 바꿉니다. GitHub Pages에는 서버 301이 없습니다.
+4. `https://aihubos.github.io/kira-chan/`, `.../2026-09-25/`, `.../2026-09-25/economy/`가 새 주소로 이동하는지, `.../assets/` PNG는 이 호스트에서 그대로 열리는지 확인합니다.
+
+날짜 HTML에 리다이렉트 태그를 직접 넣지 않습니다. `main`은 실제 뷰어로 남습니다.
+
 ## 배포 파일 갱신
 
 관리자는 공통 스킬·자료를 수정한 뒤 아래 한 줄로 두 설치 묶음을 다시 만듭니다. Python 3 표준 기능만 사용하며 별도 패키지가 필요하지 않습니다.

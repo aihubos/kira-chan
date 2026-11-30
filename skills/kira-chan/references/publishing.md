@@ -6,6 +6,12 @@
 
 로컬 저장, 웹 공개, 메신저 전송, 예약 등록은 서로 다른 결과다. 완료된 단계와 남은 단계를 구분한다.
 
+### 원본 공개 예시의 매일 발행
+
+`aihubos/kira-chan`에 발행하는 매일 작업은 지금처럼 이 저장소 `main`에만 `git push` 한다. 새 `YYYY-MM-DD/`, `YYYY-MM-DD/economy/`, `assets/YYYY-MM-DD/`를 올리고, `aibuilderslab` 저장소에는 카드 파일을 넣지 않는다. VPS가 `main`을 읽어 `https://aibuilderslab.kr/kirachan/`에 올린다. `deploy.sh`가 지우는 디렉터리 밖이라 사이트 배포가 이 파일을 지우지 않는다.
+
+생성된 날짜 HTML에 canonical 이전, meta refresh, `location.replace`를 넣지 않는다. 그 태그는 `gh-pages`가 HTML만 바꿔 만들고, `main`의 뷰어를 덮어쓰지 않는다. `pageURL`과 Open Graph 절대 주소는 `https://aihubos.github.io/kira-chan/...`로 두어도 된다. 서빙 복사본에서만 `https://aibuilderslab.kr/kirachan/...`로 바뀐다. 카드·CSS 경로는 아래 상대 경로 표를 유지한다.
+
 ## GitHub Pages로 발행
 
 처음 이용하는 사람은 [원본 저장소](https://github.com/aihubos/kira-chan)를 자신의 계정으로 Fork할 수 있다. Fork는 기존 발행본도 함께 복사한다. 기존 자료를 보존하고 새 날짜의 본인 발행본을 추가한다. 저장소 Settings → Pages에서 사용할 브랜치의 루트(`/`)를 선택한다. 원본은 `main`을 사용하지만 본인의 설정을 실제로 확인한다.
