@@ -1,0 +1,76 @@
+# Publishes redirect HTML to the gh-pages branch.
+# GitHub Pages keeps serving main until someone switches the source branch.
+# Do that only after https://aibuilderslab.kr/kirachan/ is verified.
+#
+# Ongoing updates start when main contains an empty file named enable-pages-redirect.
+# Until that file exists, a push to main does not check out the image tree and does not
+# change gh-pages. workflow_dispatch publishes once from the current main commit.
+
+name: Publish GitHub Pages redirect
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kirachan-pages-redirect
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check whether redirect publishing is enabled
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/enable-pages-redirect?ref=${GITHUB_SHA}")
+          if [ "$code" = "200" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "enable-pages-redirect is not on this commit (HTTP ${code}). Pages still serves main."
+          fi
+
+      - name: Check out the viewer
+        if: steps.gate.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+
+      - name: Build redirect tree
+        if: steps.gate.outputs.enabled == 'true'
+        run: python3 scripts/build_pages_redirect.py --src . --dest "${RUNNER_TEMP}/kirachan-pages"
+
+      - name: Publish gh-pages
+        if: steps.gate.outputs.enabled == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "${RUNNER_TEMP}/kirachan-pages"
+          git init -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Redirect GitHub Pages HTML to aibuilderslab.kr/kirachan"
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)
+          git -c http.postBuffer=524288000 \
+              -c http.extraheader="AUTHORIZATION: basic ${auth}" \
+              push --force origin HEAD:gh-pages
