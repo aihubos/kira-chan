@@ -1,0 +1,26 @@
+/* KIRA shared: dark theme overrides, theme toggle, keyboard hint. Card PNGs untouched. */
+.kira-theme-toggle{position:fixed;z-index:20;top:calc(8px + env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));min-height:36px;height:36px;padding:0 12px;border-radius:18px;border:1px solid #d9dde3;background:#ffffffe6;color:#333d4b;font:600 12px/1 system-ui,-apple-system,sans-serif;cursor:pointer;letter-spacing:0;width:auto}
+.home .kira-theme-toggle{position:static;flex-shrink:0;border-radius:22px;height:44px;min-height:44px;margin-left:auto}
+.kira-keyhint{font-size:11px;color:#8b95a1;letter-spacing:0;white-space:nowrap}
+@media (hover:none),(pointer:coarse){.kira-keyhint{display:none!important}}
+html[data-theme=dark]{color-scheme:dark;--ink:#e8ebf0;--blue:#5a9cff}
+html[data-theme=dark] body{background:#0f1218;color:#e8ebf0}
+html[data-theme=dark] header{background:#151a22e6;border-color:#232a35}
+html[data-theme=dark] header span,html[data-theme=dark] .lead,html[data-theme=dark] .notice,html[data-theme=dark] .eyebrow,html[data-theme=dark] small,html[data-theme=dark] .readerhint,html[data-theme=dark] .kira-keyhint,html[data-theme=dark] .pagefoot,html[data-theme=dark] article footer{color:#9aa4b2}
+html[data-theme=dark] .reader,html[data-theme=dark] body>.reader{background:radial-gradient(ellipse at center,#1d232d,#0f1218)}
+html[data-theme=dark] .readerbar{color:#c3cad4}
+html[data-theme=dark] .readerbar button{background:#232a35;color:#e8ebf0}
+html[data-theme=dark] .tools,html[data-theme=dark] #extras,html[data-theme=dark] #extras[open]>summary{background:#151a22;border-color:#232a35}
+html[data-theme=dark] #extras>summary{color:#c3cad4;border-color:#232a35}
+html[data-theme=dark] .tools button,html[data-theme=dark] .tools a,html[data-theme=dark] button.secondary,html[data-theme=dark] .share-sheet .dismiss{background:#232a35;color:#d5dbe3}
+html[data-theme=dark] .copybox,html[data-theme=dark] article,html[data-theme=dark] .share-sheet,html[data-theme=dark] dialog{background:#1a2029;border-color:#2a323e;color:#e8ebf0}
+html[data-theme=dark] textarea{background:#11161d;color:#dfe4ea}
+html[data-theme=dark] .share-sheet p{color:#9aa4b2}
+html[data-theme=dark] .kira-theme-toggle{background:#1a2029e6;color:#e8ebf0;border-color:#323b48}
+/* home */
+html[data-theme=dark] .edition{background:#171c24;border-color:#262e3a;box-shadow:none}
+html[data-theme=dark] .edition{--accent:#3fbf98;--tint:#123328}
+html[data-theme=dark] .edition.ai{--accent:#a98bf0;--tint:#2a2143}
+html[data-theme=dark] .home header button,html[data-theme=dark] #refresh{background:#1a2029;border-color:#323b48;color:#e8ebf0}
+html[data-theme=dark] .bookmark{background:#3a2f0c;color:#ffe08a}
+html[data-theme=dark] footer{color:#9aa4b2}
